@@ -27,4 +27,4 @@ There are two versions of the transmission:
 In a first step, the phasemeter was autotested.
 It can be noted that the phasemeter sketch is only made of two interrupt handlers. However one can notice that the loop() function also contains some code. This code is only intended to generate signals on pins #4 & #5. Just by connecting these signals to pins #2 & #3 respectively makes it possible to perform some minimal tests of the phasemeter:
 ![Phasemeter in auto-test configuration](https://github.com/Art-ut-Kia/Arduino-based-phasemeter/blob/master/ArduinoPhaseMeterAutotest.jpg)
-When setting a time difference of 3ms between falling edges, the phasemeter provides a reading of 3032µs with a jitter of 12µs:
+When setting a time difference of 3ms between falling edges, the phasemeter provides a reading of 3033µs with a jitter of 3.7µs:
