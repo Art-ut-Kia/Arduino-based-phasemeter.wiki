@@ -1,4 +1,4 @@
-Welcome to the Arduino-based Phasemeter wiki!
+# Welcome to the Arduino-based Phasemeter wiki!
 
 This project was initiated to provide a synchronization mean between a CPU board and an IO board in a VME-based test bench architecture:
 - The CPU is updating a model of a plant.
@@ -13,4 +13,11 @@ Such a varying group delay is not desirable for the fidelity of the tests. In or
 -	The CPU is adjusting its computation rate proportionally to the received time lag.
 This results in a first order PLL that locks the CPU computation rate on the IO board transmission rate.
 
-
+## How does the phasemeter works?
+The two pulses are connected to the digital inputs #2 and #3 of the Arduino Uno. These inputs were selexcted because they have the capability to generate interrupts ([Arduino site / AttachInterrupt() function](https://www.arduino.cc/en/Reference/AttachInterrupt)).
+A global variable (t0) is used to memorize the date of the falling edge of signal on input #2.
+The handler of the interrupt attached to this pin #2 only transfers the content of the micro-second timer to this global variable.
+The handler of the interrupt attached to the other pulse input (pin #3) calculates the time elapsed from t0 up to the falling edge on pin #3 and transmits it over the UART.
+There are two versions of the transmission:
+- the first one is intended to simplify the tests. The time in micro-seconds is simply converted in an ASCII string terminated by an end of line code : println(micros()-t0). This string is directly readable with the serial monitor of the Arduino IDE.
+- the second one is more tranmission efficient and easier to decode in the CPU board. 
