@@ -29,3 +29,5 @@ It can be noted that the phasemeter sketch is only made of two interrupt handler
 ![Phasemeter in auto-test configuration](https://github.com/Art-ut-Kia/Arduino-based-phasemeter/blob/master/ArduinoPhaseMeterAutotest.jpg)
 When setting a time difference of 3ms between falling edges, the phasemeter provides a reading of 3033µs with a jitter of 3.7µs:
 ![Phasemeter bias and jitter](https://github.com/Art-ut-Kia/Arduino-based-phasemeter/blob/master/PhasemeterJitter.png)
+
+In order to improve the test coverage, a dedicated test circuit was developped. It consists in a double 50Hz digital signal generator. The oscillators are based on CD4093 schmitt triggers:
