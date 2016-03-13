@@ -23,6 +23,6 @@ There are two versions of the transmission:
 - The first one is intended to simplify the tests. The time in micro-seconds is simply converted in an ASCII string terminated by an end of line code: println(micros()-t0). This string is directly readable with the serial monitor of the Arduino IDE.
 - The second one is much more transmission-efficient and easier to decode in the CPU board. It consists in a unique character (range: [0 … 255]) that codes the time elapsed with an LSB of 128µs (the range is therefore of [0 … 32.64ms]).
 
-## testing the phasemeter
+## Testing the phasemeter
 In a first step, the phasemeter was autotested.
-It can be noted that the phasemeter sketch is only made of two interrupt handlers. However on can also notice that the loop() function also contains some code. This code is intended to generate signals on pins #4 and #5. Just by connecting these signals to pin #2 and pin #3 respectively make it possible to perform some tests of the phasemeter.
+It can be noted that the phasemeter sketch is only made of two interrupt handlers. However one can notice that the loop() function also contains some code. This code is only intended to generate signals on pins #4 & #5. Just by connecting these signals to pins #2 & #3 respectively makes it possible to perform some minimal tests of the phasemeter. When setting a time difference of 3ms between falling edges, the phasemeter provides a reading of 3032µs with a jitter of 12µs:
