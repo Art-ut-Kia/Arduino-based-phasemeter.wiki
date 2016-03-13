@@ -24,17 +24,20 @@ There are two versions of the transmission:
 - The second one is much more transmission-efficient and easier to decode in the CPU board. It consists in a unique character (range: [0 … 255]) that codes the time elapsed with an LSB of 128µs (the range is therefore of [0 … 32.64ms]).
 
 ## Testing the phasemeter
-In a first step, the phasemeter was autotested.
+In a first step, the phasemeter was auto tested.
 It can be noted that the phasemeter sketch is only made of two interrupt handlers. However one can notice that the loop() function also contains some code. This code is only intended to generate signals on pins #4 & #5. Just by connecting these signals to pins #2 & #3 respectively makes it possible to perform some minimal tests of the phasemeter:
 ![Phasemeter in auto-test configuration](https://github.com/Art-ut-Kia/Arduino-based-phasemeter/blob/master/ArduinoPhaseMeterAutotest.jpg)
 When setting a time difference of 3ms between falling edges, the phasemeter provides a reading of 3033µs with a jitter of 3.7µs:
 ![Phasemeter bias and jitter](https://github.com/Art-ut-Kia/Arduino-based-phasemeter/blob/master/PhasemeterJitter.png)
 
-In order to improve the test coverage, a dedicated test circuit was developped. It consists in a double 50Hz digital signal generator. The oscillators are based on CD4093 schmitt triggers:
+In order to improve the test coverage, a dedicated test circuit was developed. It consists in a double 50Hz digital signal generator. The oscillators are based on CD4093 Schmitt triggers:
 ![phasemeter test circuit schematics](https://github.com/Art-ut-Kia/Arduino-based-phasemeter/blob/master/Two50HzGenerators.png)
-The signal frequencies was measured at 45Hz while a frequency of 50Hz was targeted. However one of the oscillators is fitted with a potty that enables to ajust its frequency. The frequency offset is tuned to 0.2Hz.
+The signal frequencies was measured at 45Hz while a frequency of 50Hz was targeted. However one of the oscillators is fitted with a poty that enables to adjust its frequency. The frequency offset is tuned to 0.2Hz.
 
-The double 50Hz generator connected to the arduino-based phasemeter:
+The double 50Hz generator connected to the Arduino-based phasemeter:
 ![double 50Hz generator connected to the phasemeter](https://github.com/Art-ut-Kia/Arduino-based-phasemeter/blob/master/PhaseMeterFullTest.jpg)
 The following plot shows the reading of the phasemeter:
 ![Phasemeter full test plot](https://github.com/Art-ut-Kia/Arduino-based-phasemeter/blob/master/PhasemeterFullTest.png)
+This plot evidences that the test oscillators have poor stabilities. The 5Hz oscillation is obviously an effect of the 50Hz mains that modulates the frequency of the Schmitt triggers oscillators. Moreover, the expected saw tooth signal is severely distorted. This is probably due to a tendency of the two Schmitt triggers oscillators to phase lock ne onto the other.
+
+Despite these ugly results, the objective is met: the test coverage is complete with all phases exercised from 0 to 20ms.
