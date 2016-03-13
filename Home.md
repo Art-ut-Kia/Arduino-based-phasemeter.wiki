@@ -1,6 +1,6 @@
 # Welcome to the Arduino-based Phasemeter wiki!
 
-This project was initiated to provide a synchronization mean between a CPU board and an IO board in a VME-based test bench architecture:
+This project was initiated to provide a synchronization feature between a CPU board and an IO board in a VME-based test bench architecture:
 - The CPU is updating a simulation model of a plant.
 - The IO board is transmitting the state vector of the plant to a control computer under tests.
 
