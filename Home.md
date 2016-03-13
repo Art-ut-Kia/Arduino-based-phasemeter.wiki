@@ -7,7 +7,7 @@ This project was initiated to implement a synchronization feature between a CPU 
 The CPU and IO boards are asynchronous (i.e. the IO board has its own clock and its own automaton to generate autonomously its output frame from the content of a shared memory written by the CPU) so that the group delay is time varying (sawtooth profile). 
 
 Such a time-varying group delay is not desirable for the fidelity of the tests. In order to overcome this group delay issue, a synchronization mechanism was designed, based on a PLL (Phase Lock Loop):
-- The CPU is transmitting a pulse on an UART output (transmits a single NULL character) just after updating the plant model;
+- The CPU is emitting a pulse (by transmitting a single NULL character on an UART output) just after updating the plant model;
 - A packet detector is connected at the output of the IO board and generates another pulse synchronized with the transmitted frame;
 - Both pulses (the CPU's and the IO's) are acquired by an Arduino Uno board;
 - The Arduino board acts as a phasemeter: it measures the time elapsed between the two pulses and transmits it to the CPU board over its UART link;
