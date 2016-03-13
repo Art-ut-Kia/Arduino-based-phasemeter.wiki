@@ -32,3 +32,5 @@ When setting a time difference of 3ms between falling edges, the phasemeter prov
 
 In order to improve the test coverage, a dedicated test circuit was developped. It consists in a double 50Hz digital signal generator. The oscillators are based on CD4093 schmitt triggers:
 ![phasemeter test circuit schematics](https://github.com/Art-ut-Kia/Arduino-based-phasemeter/blob/master/Two50HzGenerators.png)
+The double 50Hz generator connected to the arduino-based phasemeter:
+![double 50Hz generator connected to the phasemeter](https://github.com/Art-ut-Kia/Arduino-based-phasemeter/blob/master/PhaseMeterFullTest.jpg)
