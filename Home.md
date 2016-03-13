@@ -7,11 +7,11 @@ This project was initiated to provide a synchronization mean between a CPU board
 The CPU and IO boards are asynchronous (i.e. the IO board has its own clock and its own automaton to generate autonomously its output frame from the content of a shared memory written by the CPU) so that the group delay is time varying (saw tooth profile). 
 
 Such a varying group delay is not desirable for the fidelity of the tests. In order to overcome this group delay issue, a synchronization mechanism was designed, based on a PLL (Phase Lock Loop):
--	The CPU is transmitting a pulse on an UART output (transmits a single NULL character) just after updating the plant model;
--	A packet detector is connected at the output of the IO board and generates another pulse synchronized with the transmitted frame;
--	Both pulses (the CPU one and the IO board one) are acquired by an Arduino Uno board;
--	The Arduino board acts as a phasemeter: it measures the time elapsed between the two pulses and transmits it to the CPU board over an UART;
--	The CPU is adjusting its computation rate proportionally to the received time lag.
+- The CPU is transmitting a pulse on an UART output (transmits a single NULL character) just after updating the plant model;
+- A packet detector is connected at the output of the IO board and generates another pulse synchronized with the transmitted frame;
+- Both pulses (the CPU one and the IO board one) are acquired by an Arduino Uno board;
+- The Arduino board acts as a phasemeter: it measures the time elapsed between the two pulses and transmits it to the CPU board over an UART;
+- The CPU is adjusting its computation rate proportionally to the received time lag.
 This results in a first order PLL that locks the CPU computation rate on the IO board transmission rate.
 
 ## How does the phasemeter works?
@@ -22,3 +22,7 @@ The handler of the interrupt attached to the other pulse input (pin #3) calculat
 There are two versions of the transmission:
 - The first one is intended to simplify the tests. The time in micro-seconds is simply converted in an ASCII string terminated by an end of line code: println(micros()-t0). This string is directly readable with the serial monitor of the Arduino IDE.
 - The second one is much more transmission-efficient and easier to decode in the CPU board. It consists in a unique character (range: [0 … 255]) that codes the time elapsed with an LSB of 128µs (the range is therefore of [0 … 32.64ms]).
+
+## testing the phasemeter
+In a first step, the phasemeter was autotested.
+It can be noted that the phasemeter sketch is only made of two interrupt handlers. However on can also notice that the loop() function also contains some code. This code is intended to generate signals on pins #4 and #5. Just by connecting these signals to pin #2 and pin #3 respectively make it possible to perform some tests of the phasemeter.
