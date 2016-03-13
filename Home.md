@@ -37,3 +37,4 @@ The signal frequencies was measured at 45Hz while a frequency of 50Hz was target
 The double 50Hz generator connected to the arduino-based phasemeter:
 ![double 50Hz generator connected to the phasemeter](https://github.com/Art-ut-Kia/Arduino-based-phasemeter/blob/master/PhaseMeterFullTest.jpg)
 The following plot shows the reading of the phasemeter:
+![Phasemeter full test plot](https://github.com/Art-ut-Kia/Arduino-based-phasemeter/blob/master/PhasemeterFullTest.png)
