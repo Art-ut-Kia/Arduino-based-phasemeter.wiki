@@ -4,21 +4,21 @@ This project was initiated to provide a synchronization mean between a CPU board
 - The CPU is updating a simulation model of a plant.
 - The IO board is transmitting the state vector of the plant to a control computer under tests.
 
-The CPU and IO boards are asynchronous (i.e. the IO board has its own clock and its own automaton to automatically generate its output frame from the content of a shared memory written by the CPU) so that the group delay is time varying (saw tooth profile). 
+The CPU and IO boards are asynchronous (i.e. the IO board has its own clock and its own automaton to generate autonomously its output frame from the content of a shared memory written by the CPU) so that the group delay is time varying (saw tooth profile). 
 
 Such a varying group delay is not desirable for the fidelity of the tests. In order to overcome this group delay issue, a synchronization mechanism was designed, based on a PLL (Phase Lock Loop):
--	The CPU is transmitting a pulse on an UART output (transmits a single NULL character) just after updating the plant model ;
--	A packet detector is connected at the output of the IO board and generates another pulse synchronized with the transmitted frame ;
--	Both pulses (the CPU one and the IO board one) are acquired by  an Arduino Uno board ;
--	The Arduino board acts as a phasemeter: it measures the time elapsed between the two pulses and transmits it to the CPU board over an UART ;
+-	The CPU is transmitting a pulse on an UART output (transmits a single NULL character) just after updating the plant model;
+-	A packet detector is connected at the output of the IO board and generates another pulse synchronized with the transmitted frame;
+-	Both pulses (the CPU one and the IO board one) are acquired by an Arduino Uno board;
+-	The Arduino board acts as a phasemeter: it measures the time elapsed between the two pulses and transmits it to the CPU board over an UART;
 -	The CPU is adjusting its computation rate proportionally to the received time lag.
 This results in a first order PLL that locks the CPU computation rate on the IO board transmission rate.
 
 ## How does the phasemeter works?
-The two pulses are connected to the digital inputs #2 and #3 of the Arduino Uno. These inputs were selexcted because they have the capability to generate interrupts ([Arduino site / AttachInterrupt() function](https://www.arduino.cc/en/Reference/AttachInterrupt)).
+The two pulses are connected to the digital inputs #2 and #3 of the Arduino Uno. These inputs were selected because they have the capability to generate interrupts ([Arduino site / AttachInterrupt() function](https://www.arduino.cc/en/Reference/AttachInterrupt)).
 A global variable (t0) is used to memorize the date of the falling edge of signal on input #2.
 The handler of the interrupt attached to this pin #2 only transfers the content of the micro-second timer to this global variable.
 The handler of the interrupt attached to the other pulse input (pin #3) calculates the time elapsed from t0 up to the falling edge on pin #3 and transmits it over the UART.
 There are two versions of the transmission:
-- the first one is intended to simplify the tests. The time in micro-seconds is simply converted in an ASCII string terminated by an end of line code : println(micros()-t0). This string is directly readable with the serial monitor of the Arduino IDE.
-- the second one is more tranmission efficient and easier to decode in the CPU board. 
+- The first one is intended to simplify the tests. The time in micro-seconds is simply converted in an ASCII string terminated by an end of line code: println(micros()-t0). This string is directly readable with the serial monitor of the Arduino IDE.
+- The second one is much more transmission-efficient and easier to decode in the CPU board. It consists in a unique character (range: [0 … 255]) that codes the time elapsed with an LSB of 128µs (the range is therefore of [0 … 32.64ms]).
