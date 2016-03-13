@@ -20,12 +20,12 @@ A global variable (t0) is used to memorize the date of the falling edge of signa
 The handler of the interrupt attached to this pin #2 just transfers the microsecond resolution timer content to this global variable.
 The handler of the interrupt attached to the other pulse input (pin #3) calculates the time elapsed from t0 up to the falling edge on pin #3 and transmits it over the UART.
 There are two versions of the transmission:
-- The first one is intended to simplify the tests. The time in micro-seconds is simply converted in an ASCII string terminated by an end of line code: println(micros()-t0). This string is directly readable with the serial monitor of the Arduino IDE.
-- The second one is much more transmission-efficient and easier to decode in the CPU board. It consists in a unique character (range: [0 … 255]) that encodes the time elapsed with an LSB of 128µs (the range is therefore of [0 … 32.64ms]).
+- The first one is intended to simplify the tests. The time in microseconds is simply converted into an ASCII string terminated by an end of line code: println(micros()-t0). This string is directly readable with the serial monitor of the Arduino IDE.
+- The second one is much more efficient from bandwidth perspective and easier to decode at the CPU boardlevel. It consists in a unique character (range: [0 … 255]) that encodes the time elapsed with an LSB of 128µs (the range is therefore of [0 … 32.64ms]).
 
 ## Testing the phasemeter
-In a first step, the phasemeter was selftested.
-It can be noted that the phasemeter sketch is only made of two interrupt handlers. However one can also notice that the loop() function also contains some code. This code is only intended to generate signals on pins #4 & #5. Just by connecting these signals to pins #2 & #3 respectively makes it possible to perform some minimal tests of the phasemeter:
+In a first step, the phasemeter was self tested.
+It can be noted that the phasemeter sketch is only made of two interrupt handlers. However one can also notice that the loop() function contains some code. This code is only intended to generate signals on pins #4 & #5. Just by connecting these signals respectively to pins #2 & #3 permits to perform some minimal tests of the phasemeter:
 ![Phasemeter in auto-test configuration](https://github.com/Art-ut-Kia/Arduino-based-phasemeter/blob/master/ArduinoPhaseMeterAutotest.jpg)
 When setting a time difference of 3ms between falling edges, the phasemeter provides a reading of 3033µs with a jitter of 3.7µs:
 ![Phasemeter bias and jitter](https://github.com/Art-ut-Kia/Arduino-based-phasemeter/blob/master/PhasemeterJitter.png)
