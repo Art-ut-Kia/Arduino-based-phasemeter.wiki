@@ -2,7 +2,8 @@
 
 This project was initiated to provide a synchronization mean between a CPU board and an IO board in a VME-based test bench architecture:
 - The CPU is updating a simulation model of a plant.
-- The IO board is transmitting the state vector of the plant to a control computer under tests
+- The IO board is transmitting the state vector of the plant to a control computer under tests.
+
 The CPU and IO boards are asynchronous (i.e. the IO board has its own clock and its own automaton to automatically generate its output frame from the content of a shared memory written by the CPU) so that the group delay is time varying (saw tooth profile). 
 
 Such a varying group delay is not desirable for the fidelity of the tests. In order to overcome this group delay issue, a synchronization mechanism was designed, based on a PLL (Phase Lock Loop):
