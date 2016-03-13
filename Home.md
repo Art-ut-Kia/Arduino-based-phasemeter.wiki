@@ -32,12 +32,12 @@ When setting a time difference of 3ms between falling edges, the phasemeter prov
 
 In order to improve the test coverage, a dedicated test circuit was developed. It consists in a double 50Hz digital signal generator. The oscillators are based on CD4093 Schmitt triggers:
 ![phasemeter test circuit schematics](https://github.com/Art-ut-Kia/Arduino-based-phasemeter/blob/master/Two50HzGenerators.png)
-The signal frequencies was measured at 45Hz while a frequency of 50Hz was targeted. However one of the oscillators is fitted with a poty that enables to adjust its frequency. The frequency offset is tuned to 0.2Hz.
+The frequencies of the two signals were measured at 45Hz while a frequency of 50Hz was targeted. However one of the oscillators is fitted with a poty that enables to adjust its frequency. The frequency offset was tuned at 0.2Hz.
 
 The double 50Hz generator connected to the Arduino-based phasemeter:
 ![double 50Hz generator connected to the phasemeter](https://github.com/Art-ut-Kia/Arduino-based-phasemeter/blob/master/PhaseMeterFullTest.jpg)
-The following plot shows the reading of the phasemeter:
+The following plot depicts a typical reading of the phasemeter:
 ![Phasemeter full test plot](https://github.com/Art-ut-Kia/Arduino-based-phasemeter/blob/master/PhasemeterFullTest.png)
-This plot evidences that the test oscillators have poor stabilities. The 5Hz oscillation is obviously an effect of the 50Hz mains that modulates the frequency of the Schmitt triggers oscillators. Moreover, the expected saw tooth signal is severely distorted. This is probably due to a tendency of the two Schmitt triggers oscillators to phase lock ne onto the other.
+This plot shows that the test oscillators have bad stabilities. The 5Hz oscillation is probably an effect of the 50Hz mains that modulates the frequency of the Schmitt triggers oscillators (beating frequency between 50Hz and 45Hz). Moreover, the expected saw tooth signal is severely distorted. This is probably due to a tendency to phase locking of the two Schmitt triggers oscillators the one onto the other.
 
 Despite this ugly plot, the objective is met: the test coverage is complete with all phases exercised from 0 to >20ms.
