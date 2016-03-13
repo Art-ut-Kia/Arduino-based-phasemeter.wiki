@@ -10,7 +10,7 @@ Such a time-varying group delay is not desirable for the fidelity of the tests. 
 - The CPU is transmitting a pulse on an UART output (transmits a single NULL character) just after updating the plant model;
 - A packet detector is connected at the output of the IO board and generates another pulse synchronized with the transmitted frame;
 - Both pulses (the CPU's and the IO's) are acquired by an Arduino Uno board;
-- The Arduino board acts as a phasemeter: it measures the time elapsed between the two pulses and transmits it to the CPU board over an UART;
+- The Arduino board acts as a phasemeter: it measures the time elapsed between the two pulses and transmits it to the CPU board over its UART link;
 - The CPU is adjusting its computation rate proportionally to the received time lag.
 This results in a first order PLL that locks the CPU computation rate on the IO board transmission rate.
 
