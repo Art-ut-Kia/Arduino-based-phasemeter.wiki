@@ -40,4 +40,4 @@ The following plot shows the reading of the phasemeter:
 ![Phasemeter full test plot](https://github.com/Art-ut-Kia/Arduino-based-phasemeter/blob/master/PhasemeterFullTest.png)
 This plot evidences that the test oscillators have poor stabilities. The 5Hz oscillation is obviously an effect of the 50Hz mains that modulates the frequency of the Schmitt triggers oscillators. Moreover, the expected saw tooth signal is severely distorted. This is probably due to a tendency of the two Schmitt triggers oscillators to phase lock ne onto the other.
 
-Despite these ugly results, the objective is met: the test coverage is complete with all phases exercised from 0 to 20ms.
+Despite this ugly plot, the objective is met: the test coverage is complete with all phases exercised from 0 to >20ms.
