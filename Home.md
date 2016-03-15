@@ -12,7 +12,8 @@ Such a time-varying group delay is not desirable for the fidelity of the tests. 
 - Both pulses (the CPU's and the IO's) are acquired by an Arduino Uno board;
 - The Arduino board acts as a phasemeter: it measures the time elapsed between the two pulses and transmits it to the CPU board over its UART link;
 - The CPU is adjusting its computation rate proportionally to the received time lag.
-This results in a first order PLL that locks the CPU computation rate on the IO board transmission rate:
+
+All this stuff results in a first order PLL that locks the CPU computation rate on the IO board transmission rate:
 ![PLL global architecture](https://github.com/Art-ut-Kia/Arduino-based-phasemeter/blob/master/PLL.png)
 
 ## How does the phasemeter works?
