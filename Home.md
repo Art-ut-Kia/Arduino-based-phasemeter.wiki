@@ -24,7 +24,7 @@ The handler of the interrupt attached to this pin #2 just transfers the microsec
 The handler of the interrupt attached to the other pulse input (pin #3) calculates the time elapsed from t0 up to the falling edge on pin #3 and transmits it over the UART.
 There are two versions of the transmission:
 - The first one is intended to simplify the tests. The time in microseconds is simply converted into an ASCII string terminated by an end of line code: println(micros()-t0). This string is directly readable with the serial monitor of the Arduino IDE.
-- The second one is much more efficient from bandwidth perspective and easier to decode at the CPU boardlevel. It consists in a unique character (range: [0 … 255]) that encodes the time elapsed with an LSB of 128µs (the range is therefore of [0 … 32.64ms]).
+- The second one is much more efficient from bandwidth perspective and easier to decode at the CPU board level. It consists in a unique character (range: [0 … 255]) that encodes the time elapsed with an LSB of 128µs (the range is therefore of [0 … 32.64ms]).
 
 ## Testing the phasemeter
 In a first step, the phasemeter was self tested.
