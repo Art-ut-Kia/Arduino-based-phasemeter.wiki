@@ -15,7 +15,7 @@ Such a time-varying group delay is not desirable for the fidelity of the tests. 
 
 All this stuff results in a first order PLL that locks the CPU computation rate on the IO board transmission rate:
 
-<img src=https://github.com/Art-ut-Kia/Arduino-based-phasemeter/blob/master/PLL.png width=300>
+<img src=https://github.com/Art-ut-Kia/Arduino-based-phasemeter/blob/master/WikiPictures/PLL.png width=300>
 
 ## How does the phasemeter works?
 The two pulses are connected to the digital inputs #2 and #3 of the Arduino Uno. These inputs were selected because they have the capability to generate interrupts ([Arduino site / AttachInterrupt() function](https://www.arduino.cc/en/Reference/AttachInterrupt)).
@@ -29,18 +29,18 @@ There are two versions of the transmission:
 ## Testing the phasemeter
 In a first step, the phasemeter was self tested.
 It can be noted that the phasemeter sketch is only made of two interrupt handlers. However one can also notice that the loop() function contains some code. This code is only intended to generate signals on pins #4 & #5. Just by connecting these signals respectively to pins #2 & #3 permits to perform some minimal tests of the phasemeter:
-![Phasemeter in auto-test configuration](https://github.com/Art-ut-Kia/Arduino-based-phasemeter/blob/master/ArduinoPhaseMeterAutotest.jpg)
+![Phasemeter in auto-test configuration](https://github.com/Art-ut-Kia/Arduino-based-phasemeter/blob/master/WikiPictures/ArduinoPhaseMeterAutotest.jpg)
 When setting a time difference of 3ms between falling edges, the phasemeter provides a reading of 3033µs with a jitter of 3.7µs:
-![Phasemeter bias and jitter](https://github.com/Art-ut-Kia/Arduino-based-phasemeter/blob/master/PhasemeterJitter.png)
+![Phasemeter bias and jitter](https://github.com/Art-ut-Kia/Arduino-based-phasemeter/blob/master/WikiPictures/PhasemeterJitter.png)
 
 In order to improve the test coverage, a dedicated test circuit was developed. It consists in a double 50Hz digital signal generator. The oscillators are based on CD4093 Schmitt triggers:
-![phasemeter test circuit schematics](https://github.com/Art-ut-Kia/Arduino-based-phasemeter/blob/master/Two50HzGenerators.png)
+![phasemeter test circuit schematics](https://github.com/Art-ut-Kia/Arduino-based-phasemeter/blob/master/WikiPictures/Two50HzGenerators.png)
 The frequencies of the two signals were measured at 45Hz while a frequency of 50Hz was targeted. However one of the oscillators is fitted with a poty that enables to adjust its frequency. The frequency offset was tuned at 0.2Hz.
 
 The double 50Hz generator connected to the Arduino-based phasemeter:
-![double 50Hz generator connected to the phasemeter](https://github.com/Art-ut-Kia/Arduino-based-phasemeter/blob/master/PhaseMeterFullTest.jpg)
+![double 50Hz generator connected to the phasemeter](https://github.com/Art-ut-Kia/Arduino-based-phasemeter/blob/master/WikiPictures/PhaseMeterFullTest.jpg)
 The following plot depicts a typical reading of the phasemeter:
-![Phasemeter full test plot](https://github.com/Art-ut-Kia/Arduino-based-phasemeter/blob/master/PhasemeterFullTest.png)
+![Phasemeter full test plot](https://github.com/Art-ut-Kia/Arduino-based-phasemeter/blob/master/WikiPictures/PhasemeterFullTest.png)
 This plot shows that the test oscillators have bad stabilities. The 5Hz oscillation is probably an effect of the 50Hz mains that modulates the frequency of the Schmitt triggers oscillators (beating frequency between 50Hz and 45Hz). Moreover, the expected saw tooth signal is severely distorted. This is probably due to a tendency to phase locking of the two Schmitt triggers oscillators the one onto the other.
 
 Despite this ugly plot, the objective is met: the test coverage is complete with all phases exercised, from 0 up to more than 20ms.
